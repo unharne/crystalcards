@@ -13,21 +13,21 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/unbox.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <div class="app">
   <header class="header">
-    <h1 class="title">💎 CrystalCards</h1>
+    <h1 class="title"><span aria-hidden="true">💎</span> <span class="title-text">CrystalCards</span></h1>
     <div class="stat" aria-label="Монеты"><span aria-hidden="true">💰</span><span id="coins">0</span></div>
   </header>
 
   <nav class="nav" aria-label="Основная навигация">
-    <button class="nav-btn is-active" data-section="home" aria-current="page">🏠 Главная</button>
-    <button class="nav-btn" data-section="collection">📚 Коллекция</button>
-    <button class="nav-btn" data-section="unpack">📦 Анпакинг</button>
-    <button class="nav-btn" data-section="nft">🖼️ NFT</button>
-    <button id="lite-toggle" class="nav-btn" aria-pressed="false" aria-label="Режим без анимаций">⚡</button>
+    <button class="nav-btn is-active" data-section="home" aria-current="page"><span class="ni" aria-hidden="true">🏠</span><span>Главная</span></button>
+    <button class="nav-btn" data-section="collection"><span class="ni" aria-hidden="true">📚</span><span>Коллекция</span></button>
+    <button class="nav-btn" data-section="unpack"><span class="ni" aria-hidden="true">📦</span><span>Анпакинг</span></button>
+    <button class="nav-btn" data-section="nft"><span class="ni" aria-hidden="true">🖼️</span><span>NFT</span></button>
   </nav>
 
   <main class="main">
@@ -102,11 +102,6 @@
         <p>Собирай, улучшай и коллекционируй самые редкие и экзотические компании.</p>
       </header>
       <div id="packs-grid" class="packs-grid"></div>
-      <div id="cards-reveal" class="reveal card-box" hidden>
-        <h3>Полученные карточки:</h3>
-        <div id="revealed-cards" class="revealed-cards"></div>
-        <button id="close-reveal" class="btn btn-primary">Закрыть</button>
-      </div>
     </section>
 
     <section id="nft" class="section" aria-labelledby="nft-title">
@@ -129,6 +124,12 @@
     <button class="modal-close" aria-label="Закрыть">×</button>
     <div id="modal-body"></div>
   </div>
+</div>
+
+<div id="unbox" class="unbox" hidden role="dialog" aria-modal="true" aria-label="Открытие пака">
+  <div id="unbox-box" class="unbox-box"></div>
+  <div id="unbox-cards" class="unbox-cards"></div>
+  <button id="unbox-close" class="btn btn-primary unbox-close" hidden>Забрать карты</button>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>

@@ -1,0 +1,103 @@
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: clamp(10px, 2vw, 16px);
+}
+.cards-grid .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+
+.card {
+  --rc: var(--c-common);
+  container-type: inline-size;
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 0;
+  padding: 16px 10px 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 12px -5px var(--rc);
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  animation: cardIn .3s ease backwards;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--rc);
+}
+.card[data-rarity="rare"]      { --rc: var(--c-rare); }
+.card[data-rarity="epic"]      { --rc: var(--c-epic); }
+.card[data-rarity="legendary"] { --rc: var(--c-legendary); }
+.card[data-rarity="mythic"]    { --rc: var(--c-mythic); }
+.card[data-rarity="ultra"]     { --rc: var(--c-ultra); }
+.card[data-rarity="divine"]    { --rc: var(--c-divine); }
+.card[data-rarity="exotic"]    { --rc: var(--c-exotic); }
+
+.card.is-selected { border-color: var(--ok); box-shadow: 0 0 0 3px var(--ok); }
+.card.is-sold { animation: cardSell .5s ease forwards; pointer-events: none; }
+
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); box-shadow: 0 0 18px -2px var(--rc); border-color: var(--rc); }
+}
+
+.card-check { position: absolute; top: 10px; left: 10px; z-index: 2; display: grid; }
+.card-check input { width: 20px; height: 20px; accent-color: var(--ok); cursor: pointer; }
+
+.card-count {
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  min-width: 26px; height: 22px; padding: 0 6px; border-radius: 11px;
+  display: grid; place-items: center; font-size: .72rem; font-weight: 700; line-height: 1;
+  background: var(--danger); color: #fff;
+}
+
+/* Эмодзи в «медальоне» цвета редкости — выглядит как иконка, а не как текст */
+.card-emoji {
+  display: grid; place-items: center;
+  width: 4.1rem; height: 4.1rem; margin: 6px 0 8px;
+  border-radius: 50%;
+  font-size: 2.3rem; line-height: 1;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rc) 40%, transparent), transparent 72%);
+}
+.card-name {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 2.5em;                 /* одинаковая высота для 1 и 2 строк */
+  font-size: clamp(.9rem, 3.4vw, 1.05rem); font-weight: 700; line-height: 1.25;
+  overflow-wrap: anywhere; hyphens: auto;
+}
+
+.card-stats { display: flex; justify-content: center; gap: 12px; margin: 8px 0 4px; width: 100%; }
+.card-stats > div { min-width: 0; }
+.card-stats dt { font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.card-stats dd { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.card-rarity { font-size: .72rem; font-style: italic; letter-spacing: .05em; color: var(--muted); margin-top: auto; padding-top: 6px; }
+.card-cost { font-size: .78rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.card-actions { display: flex; gap: 6px; width: 100%; margin-top: 8px; }
+.card-actions .btn { flex: 1; min-width: 0; }
+
+/* Узкая карточка (2 колонки на телефоне): кнопки друг под другом */
+@container (max-width: 175px) {
+  .card-actions { flex-direction: column; }
+  .card-stats { gap: 8px; }
+}
+
+/* NFT */
+.nft-card .card-emoji { font-size: 2.1rem; filter: drop-shadow(0 0 7px #7fd7ff66); }
+.nft-price { color: #ffd700; font-weight: 700; margin: 8px 0; font-variant-numeric: tabular-nums; }
+.nft-card .btn { width: 100%; margin-top: auto; }
+.nft-card.is-owned { opacity: .75; }
+.nft-card.is-owned .btn { background: #666; color: #fff; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+}
+@keyframes cardSell {
+  to { opacity: 0; transform: scale(.1); }
+}
+
+@media (max-width: 480px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .card { padding: 14px 8px 10px; }
+  .card-emoji { width: 3.4rem; height: 3.4rem; font-size: 1.9rem; }
+}
