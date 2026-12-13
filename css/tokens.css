@@ -1,0 +1,48 @@
+/* Дизайн-токены: вся палитра и тайминги живут здесь */
+:root {
+  /* Поверхности: один тёмно-синий оттенок в трёх ступенях */
+  --bg: #0d1117;
+  --surface: #151b25;
+  --surface-2: #1c2431;
+  --line: rgba(255, 255, 255, .07);
+  --line-strong: rgba(255, 255, 255, .15);
+
+  /* Текст */
+  --text: #eef2f7;
+  --muted: #8f9bad;
+
+  /* Единственный акцент (кристальный голубой) + валюта и статусы */
+  --accent: #4cb3ff;
+  --accent-2: #8ad8ff;
+  --ink: #04203a;            /* текст на акцентной заливке */
+  --gold: #f5c76a;
+  --ok: #46d9a8;
+  --danger: #ff7070;
+
+  /* Редкости */
+  --c-common: #8b95a5;
+  --c-rare: #5aa9ff;
+  --c-epic: #9b87f5;
+  --c-legendary: #f2b84b;
+  --c-mythic: #f5e050;
+  --c-ultra: #3cc8ff;
+  --c-divine: #b79cff;
+  --c-exotic: #ff6fa8;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(.22, .8, .3, 1);
+
+  color-scheme: dark;
+}
+
+/* Цвет и «ранг» редкости (0…7) для карточек, модалки и т.д. Значения по умолчанию — «обычная». */
+:root { --rc: var(--c-common); --tier: 0; }
+[data-rarity="common"]    { --rc: var(--c-common);    --tier: 0; }
+[data-rarity="rare"]      { --rc: var(--c-rare);      --tier: 1; }
+[data-rarity="epic"]      { --rc: var(--c-epic);      --tier: 2; }
+[data-rarity="legendary"] { --rc: var(--c-legendary); --tier: 3; }
+[data-rarity="mythic"]    { --rc: var(--c-mythic);    --tier: 4; }
+[data-rarity="ultra"]     { --rc: var(--c-ultra);     --tier: 5; }
+[data-rarity="divine"]    { --rc: var(--c-divine);    --tier: 6; }
+[data-rarity="exotic"]    { --rc: var(--c-exotic);    --tier: 7; }

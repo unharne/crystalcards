@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="color-scheme" content="dark">
+  <title>CrystalCards</title>
+  <link rel="icon" href="assets/diamond-blue.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/unbox.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<!-- Иконка кристалла: один раз описана, дальше подключается через <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-gem" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M6.2 3h11.6L22 9 12 21 2 9z"/>
+    <path fill="none" stroke="#0d1117" stroke-opacity=".28" stroke-linejoin="round" stroke-width="1" d="M2 9h20M8.5 3 7 9l5 12 5-12-1.5-6"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <header class="header card-box">
+    <h1 class="title"><svg class="gem" aria-hidden="true"><use href="#i-gem"/></svg>CrystalCards</h1>
+    <div class="stat" aria-label="Монеты"><i class="coin" aria-hidden="true"></i><span id="coins">0</span></div>
+  </header>
+
+  <nav class="nav card-box" aria-label="Основная навигация">
+    <button class="nav-btn is-active" data-section="home" aria-current="page">Главная</button>
+    <button class="nav-btn" data-section="collection">Коллекция</button>
+    <button class="nav-btn" data-section="unpack">Анпакинг</button>
+    <button class="nav-btn" data-section="nft">NFT</button>
+  </nav>
+
+  <main class="main">
+    <section id="home" class="section is-active" aria-labelledby="home-title">
+      <div class="welcome card-box">
+        <h2 id="home-title">Добро пожаловать в CrystalCards</h2>
+        <p>Собирай карты компаний, улучшай их и открывай редкие паки.</p>
+        <ul class="quick-stats">
+          <li class="quick-stat"><h3>Карточек</h3><span id="collection-count">0</span></li>
+          <li class="quick-stat"><h3>Доход в секунду</h3><span id="total-mps">0</span></li>
+        </ul>
+      </div>
+
+      <div class="clicker">
+        <button id="clicker-main-btn" class="clicker-btn" aria-label="Кликнуть"><svg class="gem" aria-hidden="true"><use href="#i-gem"/></svg></button>
+        <p class="clicker-info">
+          <span id="clicker-count">Кликов: 0</span><br>
+          <span id="clicker-earned">Заработано: 0</span>
+        </p>
+        <p class="muted">Каждый клик приносит 5 монет</p>
+      </div>
+
+      <div class="tools">
+        <button id="tools-toggle-btn" class="btn" aria-expanded="false" aria-controls="main-tools-menu">Инструменты</button>
+        <div id="main-tools-menu" class="tools-menu card-box" hidden>
+          <h3>Инструменты</h3>
+          <form id="promo-form" class="promo-form">
+            <input id="promo-input" class="promo-input" type="text" placeholder="Промокод" maxlength="32" autocomplete="off" autocapitalize="characters" aria-label="Введите промокод">
+            <button class="btn btn-primary" type="submit">OK</button>
+          </form>
+          <p id="promo-message" class="promo-message" aria-live="polite"></p>
+          <button id="reset-all-btn" class="btn btn-danger btn-block">Сбросить прогресс</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="section" aria-labelledby="collection-title">
+      <header class="section-header">
+        <h2 id="collection-title">Моя коллекция</h2>
+        <p>Улучшайте и продавайте карточки</p>
+      </header>
+      <div class="toolbar card-box">
+        <div class="toolbar-top">
+          <select id="rarity-filter" aria-label="Фильтр по редкости">
+            <option value="">Все редкости</option>
+            <option value="common">Обычные</option>
+            <option value="rare">Редкие</option>
+            <option value="epic">Эпические</option>
+            <option value="legendary">Легендарные</option>
+            <option value="mythic">Мифические</option>
+            <option value="ultra">Ультра-редкие</option>
+            <option value="divine">Божественные</option>
+            <option value="exotic">Экзотические</option>
+          </select>
+          <p id="mass-selected-info" class="toolbar-info" aria-live="polite"></p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="mass-select-all" class="btn btn-sm">Выбрать все</button>
+          <button id="mass-deselect-all" class="btn btn-sm">Снять</button>
+          <button id="upgrade-selected-btn" class="btn btn-sm" disabled>Улучшить</button>
+          <button id="sell-selected-btn" class="btn btn-sm" disabled>Продать</button>
+          <button id="mass-sell-all" class="btn btn-sm btn-danger">Продать всё</button>
+        </div>
+      </div>
+      <div id="collection-grid" class="cards-grid"></div>
+    </section>
+
+    <section id="unpack" class="section" aria-labelledby="unpack-title">
+      <header class="section-header">
+        <h2 id="unpack-title">Анпакинг</h2>
+        <p>Открывай паки и собирай самые редкие компании</p>
+      </header>
+      <div id="packs-grid" class="packs-grid"></div>
+    </section>
+
+    <section id="nft" class="section" aria-labelledby="nft-title">
+      <header class="section-header">
+        <h2 id="nft-title">NFT-карты</h2>
+        <p>Коллекционные карты, которые покупаются один раз</p>
+      </header>
+      <div id="nft-grid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="https://github.com/unharne" target="_blank" rel="noopener noreferrer">developed by unharne</a>
+    <span>© 2025 CrystalCards</span>
+  </footer>
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" aria-label="Закрыть">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="unbox" class="unbox" hidden role="dialog" aria-modal="true" aria-label="Открытие пака">
+  <div id="unbox-box" class="unbox-box"></div>
+  <div id="unbox-cards" class="unbox-cards"></div>
+  <button id="unbox-close" class="btn btn-primary unbox-close" hidden>Забрать карты</button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
