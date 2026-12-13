@@ -10,13 +10,17 @@ const toInt = (value, fallback, min = 0) => {
 // Старые сохранения могли не содержать count/level — приводим карту к актуальному виду
 function normalizeCard(c) {
   if (!c || typeof c !== 'object' || !Number.isFinite(Number(c.id))) return null;
-  return {
+  const card = {
     ...c,
     id: Number(c.id),
     count: toInt(c.count, 1, 1),
     level: toInt(c.level, 1, 1),
     moneyPerSecond: toInt(c.moneyPerSecond, 1, 1),
   };
+  if (card.special === 'universe') {
+    card.obtainedAt = Number.isFinite(Number(c.obtainedAt)) ? Number(c.obtainedAt) : Date.now();
+  }
+  return card;
 }
 
 function load() {

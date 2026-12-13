@@ -10,7 +10,7 @@ import { showCard } from '../card-modal.js';
 
 const grid = $('collection-grid');
 const cardEl = id => grid.querySelector(`.card[data-id="${id}"]`);
-const visibleIds = () => [...grid.querySelectorAll('.card')].map(el => Number(el.dataset.id));
+const visibleIds = () => [...grid.querySelectorAll('.card:not([data-special])')].map(el => Number(el.dataset.id));
 
 // Карточку с несколькими копиями не «уносим» анимацией — продаётся только одна копия
 function sell(id) {
@@ -72,7 +72,7 @@ export function bindCollection() {
 
   $('mass-sell-all').addEventListener('click', () => {
     if (!confirm('Продать все карточки?')) return;
-    animateOut([...grid.querySelectorAll('.card')], () => {
+    animateOut([...grid.querySelectorAll('.card:not([data-special])')], () => {
       selected.clear();
       finish(actions.sellAll());
     });

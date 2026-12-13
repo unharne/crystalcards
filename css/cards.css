@@ -100,3 +100,26 @@
 @media (max-width: 340px) {
   .cards-grid { grid-template-columns: 1fr; }
 }
+
+/* «Вселенная»: нарисованная иллюстрация, переливающаяся рамка, без кнопок */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes uniBorder { to { --ang: 360deg; } }
+@keyframes uniSpin   { to { transform: rotate(360deg); } }
+
+.card[data-rarity="universe"] {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(140, 100, 255, .30), transparent 70%) padding-box,
+    radial-gradient(80% 50% at 100% 100%, rgba(255, 111, 168, .16), transparent 70%) padding-box,
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--ang), #7c5cff, #4cb3ff, #8ad8ff, #ff6fa8, #f5c76a, #7c5cff) border-box;
+  box-shadow: 0 12px 40px -12px rgba(124, 92, 255, .7);
+  animation: uniBorder 10s linear infinite;
+}
+.card[data-rarity="universe"].is-new {
+  animation: cardIn .4s var(--ease) calc(var(--i, 0) * 30ms) backwards, uniBorder 10s linear infinite;
+}
+.card-emoji.is-art { filter: none; }
+.card-emoji.is-art svg { width: 1.3em; height: 1.3em; margin: -.1em 0; overflow: visible; filter: drop-shadow(0 6px 16px rgba(124, 92, 255, .55)); }
+.uni-spin { transform-origin: 50px 50px; animation: uniSpin 90s linear infinite; }
+.card-note { justify-content: center; margin-top: 12px; text-align: center; }

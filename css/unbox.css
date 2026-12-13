@@ -91,3 +91,15 @@
 @media (max-width: 480px) {
   .unbox-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 }
+
+/* Выпала «Вселенная»: дольше трясётся и вспыхивает ярче */
+.unbox[data-best="universe"] { --burst: var(--c-universe); }
+.unbox[data-best="universe"] .unbox-box.is-shaking { animation-duration: 1.4s; }
+.unbox[data-best="universe"] .unbox-box.is-shaking::after { animation-duration: 1.4s; }
+.unbox[data-best="universe"] .unbox-box.is-open::after { animation-duration: 1.6s; }
+.unbox-cards.is-flying .card[data-rarity="universe"] {
+  animation:
+    cardFly .9s var(--ease) var(--delay, 0ms) backwards,
+    cardGlow 1.4s ease-out calc(var(--delay, 0ms) + .8s) backwards,
+    uniBorder 10s linear infinite;
+}

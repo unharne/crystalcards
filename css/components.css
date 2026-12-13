@@ -121,3 +121,20 @@
   .pack p { font-size: .78rem; }
   .pack .btn { padding: .65em .4em; }
 }
+
+/* Шансы на паке */
+.pack-odds {
+  list-style: none; width: 100%; margin: 2px 0 8px; padding: 8px 10px;
+  display: grid; gap: 4px; border-radius: var(--radius-sm);
+  background: var(--surface-2); font-size: .82rem; text-align: left;
+}
+.pack-odds li { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+.pack-odds b { color: var(--text); font-variant-numeric: tabular-nums; }
+.pack-odds .is-rare, .pack-odds .is-rare b { color: var(--c-universe); }
+
+.pack-universe {
+  border-color: color-mix(in srgb, var(--c-universe) 45%, var(--line));
+  background: radial-gradient(100% 60% at 50% 0%, rgba(124, 92, 255, .22), transparent 70%), var(--surface);
+}
+.modal-emoji svg { width: 1.4em; height: 1.4em; filter: drop-shadow(0 6px 16px rgba(124, 92, 255, .55)); }
+.modal-note { color: var(--muted); font-size: .88rem; }

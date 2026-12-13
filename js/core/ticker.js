@@ -1,5 +1,6 @@
 import { state } from './state.js';
 import { totalIncome } from './economy.js';
+import { MAX_COINS } from '../config/game.js';
 
 const TICK_MS = 250;
 const MAX_CATCHUP_SEC = 3600;     // сколько секунд дохода максимум начисляем за один «догон»
@@ -23,7 +24,7 @@ export function startIncome(onChange) {
 
     const gain = totalIncome(state.collection) * Math.min(whole, MAX_CATCHUP_SEC);
     if (gain > 0) {
-      state.coins += gain;
+      state.coins = Math.min(state.coins + gain, MAX_COINS);
       onChange();
     }
   }, TICK_MS);

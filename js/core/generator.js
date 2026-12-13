@@ -1,5 +1,6 @@
 import { RARITIES, PACKS, TYPE_BONUS } from '../config/game.js';
 import { CARD_TYPES } from '../config/cards.js';
+import { makeUniverse } from './universe.js';
 
 // Детерминированный PRNG: каталог одинаков при каждой загрузке
 function mulberry32(seed) {
@@ -61,10 +62,13 @@ export function rollRarity(roll = Math.random()) {
 export function generatePack(key, owned = []) {
   const pack = PACKS[key];
   if (pack.duplicate) {
-    const src = owned.length ? pick(owned) : pick(CATALOG);
+    // Особые карты («Вселенная») не дублируются: иначе дешёвый пак обходил бы дорогой
+    const pool = owned.filter(c => !c.special);
+    const src = pool.length ? pick(pool) : pick(CATALOG);
     return [{ ...src, count: 1 }];
   }
   return Array.from({ length: pack.count }, () => {
+    if (pack.jackpot && Math.random() < pack.jackpot.chance) return makeUniverse();
     const rarity = pack.guarantee ?? rollRarity();
     return { ...pick(byRarity[rarity]), count: 1 };
   });

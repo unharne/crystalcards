@@ -1,5 +1,5 @@
 import { state } from '../core/state.js';
-import { income } from '../core/economy.js';
+import { income, rate } from '../core/economy.js';
 import { $, htmlToElement } from './dom.js';
 import { cardHTML } from './card.js';
 import { selected, pruneSelection } from './selection.js';
@@ -12,7 +12,7 @@ const EMPTY = '<p class="empty">Коллекция пуста. Откройте 
 // так не мигает вся сетка и анимация появления играет только у новых карточек.
 const nodes = new Map();
 
-const signature = c => `${c.count}|${c.level}|${c.moneyPerSecond}|${selected.has(c.id)}`;
+const signature = c => `${c.count}|${c.level}|${rate(c)}|${selected.has(c.id)}`;
 const build = c => htmlToElement(cardHTML(c, { selected: selected.has(c.id) }));
 
 function createNode(card, index) {

@@ -1,7 +1,7 @@
 import { state, save } from './core/state.js';
 import { find, canAdd, addCards, removeCopies } from './core/collection.js';
 import { generatePack } from './core/generator.js';
-import { sellValue, upgradeCost, upgrade } from './core/economy.js';
+import { sellValue, upgradeCost, upgrade, isLocked } from './core/economy.js';
 import { formatNumber } from './core/format.js';
 import { PACKS, CLICK_REWARD, LIMITS } from './config/game.js';
 import { NFT_CARDS } from './config/nft.js';
@@ -17,6 +17,7 @@ export function click() {
 export function sellOne(id) {
   const c = find(id);
   if (!c) return null;
+  if (isLocked(c)) return 'Эту карту нельзя продать';
   const value = sellValue(c);
   state.coins += value;
   removeCopies(id, false);
@@ -29,7 +30,7 @@ export function sellMany(ids) {
   let sold = 0;
   for (const id of ids) {
     const c = find(id);
-    if (!c) continue;
+    if (!c || isLocked(c)) continue;
     total += c.count * sellValue(c);
     sold++;
     removeCopies(id, true);
@@ -45,6 +46,7 @@ export const sellAll = () => sellMany(state.collection.map(c => c.id));
 export function upgradeOne(id) {
   const c = find(id);
   if (!c) return null;
+  if (isLocked(c)) return 'Эту карту нельзя улучшать';
   const cost = upgradeCost(c);
   if (state.coins < cost) return 'Недостаточно монет для прокачки!';
   state.coins -= cost;
@@ -54,7 +56,7 @@ export function upgradeOne(id) {
 }
 
 export function upgradeMany(ids) {
-  const list = ids.map(find).filter(Boolean).sort((a, b) => upgradeCost(a) - upgradeCost(b));
+  const list = ids.map(find).filter(c => c && !isLocked(c)).sort((a, b) => upgradeCost(a) - upgradeCost(b));
   let cards = 0;
   let levels = 0;
   for (const c of list) {

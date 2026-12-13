@@ -1,6 +1,17 @@
 export const LIMITS = { maxUniqueCards: 30 };
 export const SELL_RATE = 0.7;
 export const CLICK_REWARD = 5;
+export const MAX_COINS = 1e306;        // потолок монет: дальше число переполнилось бы в Infinity
+
+// Особая карта «Вселенная»: не входит в каталог, выпадает только из пака Вселенной и по промокоду.
+// Её доход считается в core/universe.js (удваивается каждую минуту).
+export const UNIVERSE_ID = 1_000_000;
+export const UNIVERSE_CHANCE = 0.01;
+export const UNIVERSE_CARD = {
+  id: UNIVERSE_ID, name: 'Вселенная', type: 'cosmos', emoji: '🌌',
+  rarity: 'universe', special: 'universe', moneyPerSecond: 1, level: 1, count: 1,
+};
+const percent = chance => `${Math.round(chance * 1000) / 10}%`;
 
 // weight — отдельный шанс; суммируется по порядку. common — остаток.
 // bonus — прибавка к доходу карты
@@ -25,9 +36,19 @@ export const PACKS = {
   exotic:    { title: 'Экзотический пак',   emoji: '🌠', desc: '1 экзотическая карта',                   count: 1,  guarantee: 'exotic', price: 500_000 },
   galaxy:    { title: 'Галактический пак',  emoji: '🌌', desc: '30 экзотических карт',                   count: 30, guarantee: 'exotic', price: 15_000_000 },
   duplicate: { title: 'Дубликат-пак',       emoji: '♻️', desc: '1 карта — всегда дубликат из коллекции', count: 1,  duplicate: true, price: 100_000_000_000 },
+  universe:  {
+    title: 'Пак Вселенной', emoji: '🌌', desc: '1 карта: экзотическая или «Вселенная»',
+    count: 1, guarantee: 'exotic', price: 100_000_000_000_000,
+    jackpot: { chance: UNIVERSE_CHANCE },
+    odds: [
+      { label: 'Экзотическая карта', chance: percent(1 - UNIVERSE_CHANCE) },
+      { label: 'Вселенная',          chance: percent(UNIVERSE_CHANCE), rare: true },
+    ],
+  },
 };
 
 export const PROMO_CODES = [
+  { code: 'MESTOKLADA',  reward: { universe: true },    message: 'Вы получили карту «Вселенная»!' },
   { code: 'RICHSTART',   reward: { coins: 250_000 },           message: 'Вы получили 250 000 монет!' },
   { code: 'CRINE',       reward: { coins: 1_000_000_000_000 }, message: 'Вы получили 1T монет!' },
   { code: 'RESETME',     reward: { reset: true },              message: 'Ваш счёт обнулён!' },

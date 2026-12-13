@@ -8,7 +8,7 @@ const box = $('unbox-box');
 const list = $('unbox-cards');
 const closeBtn = $('unbox-close');
 
-const rank = Object.fromEntries(RARITIES.map((r, i) => [r.name, i]));   // меньше = реже
+const rank = { universe: -1, ...Object.fromEntries(RARITIES.map((r, i) => [r.name, i])) };   // меньше = реже
 let run = 0;                                                            // номер текущей анимации
 
 export const isUnboxOpen = () => !root.hidden;
@@ -43,7 +43,7 @@ export async function playUnbox(key, cards) {
   box.className = 'unbox-box is-entering';
   await wait(600);  if (!alive()) return;
   box.className = 'unbox-box is-shaking';
-  await wait(850);  if (!alive()) return;
+  await wait(root.dataset.best === 'universe' ? 1400 : 850);  if (!alive()) return;
   box.className = 'unbox-box is-open';
   await wait(250);  if (!alive()) return;
 

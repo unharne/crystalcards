@@ -28,6 +28,7 @@
   --c-ultra: #3cc8ff;
   --c-divine: #b79cff;
   --c-exotic: #ff6fa8;
+  --c-universe: #a98bff;
 
   --radius: 16px;
   --radius-sm: 10px;
@@ -46,3 +47,4 @@
 [data-rarity="ultra"]     { --rc: var(--c-ultra);     --tier: 5; }
 [data-rarity="divine"]    { --rc: var(--c-divine);    --tier: 6; }
 [data-rarity="exotic"]    { --rc: var(--c-exotic);    --tier: 7; }
+[data-rarity="universe"]  { --rc: var(--c-universe);  --tier: 8; }
